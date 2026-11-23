@@ -16,35 +16,26 @@
       "Yaourt nature",
       "Tofu",
       "Aiguillettes poulet/dinde",
-      "Un Petit Fromage",
-      "Crème entière 35 % 100 g",
-      "Beurre"
+      "Un Petit Fromage"
     ]
   },
   {
     "name": "Épicerie",
     "items": [
-      "Chocolat noir (≥70 %) pour moi",
-      "Chocolat à 72 % 80 g",
-      "Chocolat à 49 % 120 g",
+      "Chocolat noir (≥70 %)",
       "Conserves de Légume",
       "Miel",
-      "Sucre glace"
+      "Céréales",
+      "Pesto"
     ],
     "images": {
-      "Chocolat noir (≥70 %) pour moi": "https://images.openfoodfacts.org/images/products/347/773/000/1206/front.18.200.jpg"
+      "Chocolat noir (≥70 %)": "https://images.openfoodfacts.org/images/products/347/773/000/1206/front.18.200.jpg"
     }
   },
   {
     "name": "Boissons",
     "items": [
       "Jus (pamplemousse ou orange)"
-    ]
-  },
-  {
-    "name": "Pharmacie",
-    "items": [
-      "Désinfectant"
     ]
   }
 ]
