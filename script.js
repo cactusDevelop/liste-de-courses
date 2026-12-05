@@ -1132,6 +1132,114 @@ function createListBar() {
     return bar;
 }
 
+// ---------- Grille d'ajout depuis la liste complète (mode édition) ----------
+
+// Comparaison tolérante : casse, accents et espaces superflus ignorés.
+function normalizeText(text) {
+    return text.normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase();
+}
+
+function findCompleteList() {
+    return draftStore.lists.findIndex(list => normalizeText(list.name) === "complete");
+}
+
+// Position { sectionIndex, itemIndex } de l'article dans la liste affichée, ou null.
+function findDraftItem(text) {
+    const key = normalizeText(text);
+    for (let sectionIndex = 0; sectionIndex < draft.length; sectionIndex++) {
+        const itemIndex = draft[sectionIndex].items.findIndex(item => normalizeText(item.text) === key);
+        if (itemIndex !== -1) return { sectionIndex, itemIndex };
+    }
+    return null;
+}
+
+// Ajoute l'article dans le rayon du même nom (créé au besoin), ou le retire
+// s'il est déjà dans la liste affichée.
+function togglePickedItem(sectionName, item) {
+
+    const found = findDraftItem(item.text);
+    if (found) {
+        draft[found.sectionIndex].items.splice(found.itemIndex, 1);
+    } else {
+        let section = draft.find(s => normalizeText(s.name) === normalizeText(sectionName));
+        if (!section) {
+            section = { name: sectionName, items: [] };
+            draft.push(section);
+        }
+        section.items.push({ text: item.text, image: item.image });
+    }
+
+    setDirty(true);
+    render();
+}
+
+function createPickGrid() {
+
+    const completeIndex = findCompleteList();
+    if (completeIndex === -1 || completeIndex === currentList) return null;
+
+    const complete = draftStore.lists[completeIndex];
+    const groups = complete.sections
+        .map(section => ({
+            name: section.name,
+            items: section.items.filter(item => item.text.trim() !== "")
+        }))
+        .filter(group => group.items.length > 0);
+    if (groups.length === 0) return null;
+
+    const details = document.createElement("details");
+    details.className = "pick-panel";
+    details.open = localStorage.getItem("pickPanelOpen") !== "false";
+    details.addEventListener("toggle", () => {
+        localStorage.setItem("pickPanelOpen", details.open);
+    });
+
+    const summary = document.createElement("summary");
+    summary.textContent = `Ajouter depuis « ${complete.name} »`;
+    details.appendChild(summary);
+
+    const body = document.createElement("div");
+    body.className = "pick-body";
+
+    groups.forEach(group => {
+
+        const title = document.createElement("h3");
+        title.className = "pick-section";
+        title.textContent = group.name;
+        body.appendChild(title);
+
+        const grid = document.createElement("div");
+        grid.className = "pick-grid";
+
+        group.items.forEach(item => {
+
+            const added = findDraftItem(item.text) !== null;
+
+            const tile = document.createElement("button");
+            tile.type = "button";
+            tile.className = "pick-tile";
+            tile.classList.toggle("added", added);
+            tile.setAttribute("aria-pressed", added);
+            tile.title = added ? "Retirer de la liste" : "Ajouter à la liste";
+
+            if (item.image) tile.appendChild(createThumbnail(item.image));
+
+            const label = document.createElement("span");
+            label.className = "pick-label";
+            label.textContent = item.text;
+            tile.appendChild(label);
+
+            tile.addEventListener("click", () => togglePickedItem(group.name, item));
+            grid.appendChild(tile);
+        });
+
+        body.appendChild(grid);
+    });
+
+    details.appendChild(body);
+    return details;
+}
+
 function getPassword(forceAsk) {
 
     let password = forceAsk ? null : localStorage.getItem("editPassword");
@@ -1228,6 +1336,9 @@ function render() {
     commitHistory();
 
     container.appendChild(createListBar());
+
+    const pickGrid = createPickGrid();
+    if (pickGrid) container.appendChild(pickGrid);
 
     draft.forEach((section, sectionIndex) => {
         container.appendChild(createEditSection(section, sectionIndex));
