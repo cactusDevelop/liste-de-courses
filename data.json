@@ -5,7 +5,8 @@
       "Fruits de saison",
       "Gros Champignons Blancs",
       "Concombre",
-      "Échalottes"
+      "Échalottes",
+      "Poivron"
     ]
   },
   {
@@ -14,20 +15,19 @@
       "Yaourt nature",
       "Tofu",
       "Aiguillettes poulet/dinde",
-      "Un Petit Fromage",
-      "Parmesan",
-      "Beurre"
+      "Brie",
+      "Œufs"
     ]
   },
   {
     "name": "Épicerie",
     "items": [
       "Chocolat noir (≥70 %)",
-      "Conserves de Légume",
-      "Café",
       "Céréales",
       "Pesto",
-      "Pâtes complètes"
+      "Conserves de légumes (plein !)",
+      "Pâtes complètes (rigatoni)",
+      "Sauce Tomate"
     ],
     "images": {
       "Chocolat noir (≥70 %)": "https://images.openfoodfacts.org/images/products/347/773/000/1206/front.18.200.jpg"
