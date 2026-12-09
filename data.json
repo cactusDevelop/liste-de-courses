@@ -38,5 +38,11 @@
     "items": [
       "Jus (pamplemousse ou orange)"
     ]
+  },
+  {
+    "name": "Pharmacie",
+    "items": [
+      "Désinfectant"
+    ]
   }
 ]
