@@ -15,7 +15,7 @@
       "Yaourt nature",
       "Tofu",
       "Aiguillettes poulet/dinde",
-      "Brie",
+      "Petit fromage",
       "Œufs"
     ]
   },
@@ -23,10 +23,9 @@
     "name": "Épicerie",
     "items": [
       "Chocolat noir (≥70 %)",
-      "Pesto",
+      "Sauce Tomate/Pesto",
       "Conserves de légumes (plein !)",
-      "Pâtes complètes (rigatoni)",
-      "Sauce Tomate"
+      "Pâtes complètes (rigatoni)"
     ],
     "images": {
       "Chocolat noir (≥70 %)": "https://images.openfoodfacts.org/images/products/347/773/000/1206/front.18.200.jpg"
